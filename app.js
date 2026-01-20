@@ -11,6 +11,19 @@ const userRouter=require('./api/v1/routes/user');
 const morgan=require('morgan');//קישור לספריית מורגן לניטור בקשות http 
 const ipFilter=require('./api/v1/middelwares/ipFilter');
 const mongoose=require('mongoose');// קישור לספריית מונגוס
+const cors = require('cors');
+const hbs = require('express-handlebars');//חיבור לספריית הטמפלייטיניג איתה אנו עובדים 
+app.set('views','./api/v1/views');//הגדרת התיקייה בה נמצאות התצוגות שלנו 
+//הגדרת מנוע טמפלייטינג בתוך האפליקציה שלנו 
+app.engine('handlebars',hbs.engine({
+layoutsDir:'./api/v1/views/layouts',
+partialsDir:'./api/v1/views/partials'
+
+}));
+
+
+app.set('view engine','handlebars');//הגדרת התצוגה של הנדלברס כתצוגה אקטיבית באפליקציה 
+app.use(cors());
 
 
 

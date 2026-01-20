@@ -1,10 +1,11 @@
 const mongoose=require('mongoose');
 const Product=require('../models/product');
+const product = require('../models/product');
 
 const obj={
 getALLProduct:(req,res)=>{
    Product.find().then((data)=>{
-      return res.status(200).json(data);
+      return res.status(200).render('products',{layout:'main'});
    })
     },
 
@@ -49,10 +50,10 @@ deleteProductById:(req,res)=>{
     //חדש קוד 
     getproductbyid: (req,res)=>{
       const id=req.params.id;
-      Product.find({pid:id}).then((prod)=>{
-         return res.status(200).json(prod);
-      })
-     
+      Product.find({pid:id}).lean().then((prod)=>{
+        console.log(prod[0]);
+         return res.status(200).render('product',{layout:'main',pid:id,prod:prod[0]});
+         })
     } ,
 }
 module.exports=obj
