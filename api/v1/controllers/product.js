@@ -4,8 +4,8 @@ const product = require('../models/product');
 
 const obj={
 getALLProduct:(req,res)=>{
-   Product.find().then((data)=>{
-      return res.status(200).render('products',{layout:'main'});
+   Product.find().lean().then((data)=>{
+      return res.status(200).render('products',{layout:'main',data});
    })
     },
 

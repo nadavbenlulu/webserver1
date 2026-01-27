@@ -35,12 +35,13 @@ app.use('/product',productrouter);//שילוב הראוטר בתוך האפלי�
 app.use('/order',orderRouter);
 app.use('/user',userRouter);
 app.use('/category',categoryRouter);
+app.use(express.static('public'));//הגדרת התיקייה כתיקייה סטטית כלומר ניתן לבצע חיפוש של נתיבי קבצים ישירות בתיקייה זו 
 
 const mongoUser=process.env.MONGO_USER;//קישור ל env לשם משתמש 
 const mongoPass=process.env.MONGO_PASS;//קישור לסיסמה
 const mongoServer=process.env.MONGO_SERVER;//קישור לשרת 
 //התחברות לענן מונגו 
-const mongoConstr=`mongodb+srv://${mongoUser}:${mongoPass}@${mongoServer}/?appName=Cluster0`;
+const mongoConstr=`mongodb+srv://${mongoUser}:${mongoPass}@${mongoServer}/test`;
 console.log(mongoConstr)
 mongoose.connect(mongoConstr).then((stat)=>{
 console.log("connected to MongoDB");
@@ -56,7 +57,7 @@ console.log("connected to MongoDB");
 
 
 //מחיקה לא חובה
-// Product.deleteOne({pid:8}).then((count)=>{
+// Product.deleteOne({pid:1}).then((count)=>{
 //     console.log('product deleted');
 // })
 

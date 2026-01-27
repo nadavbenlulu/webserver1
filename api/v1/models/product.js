@@ -3,7 +3,8 @@ const mongoose=require('mongoose');
 const Schema= new mongoose.Schema({
     pid:Number,
     price:Number,
-    pname:String
+    pname:String,
+    picname:String
 });
 module.exports=mongoose.model('product',Schema)
 

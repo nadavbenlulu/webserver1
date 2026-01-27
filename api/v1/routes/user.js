@@ -1,11 +1,14 @@
 const express=require('express');
 const router = express.Router();
 const usercontroller=require('../controllers/user');
+// const{login,register}=require('../controllers/user');
 const{getALLuser,
     addNewuser,
     getuserbyid,
     updateuserById,
-    deleteuserById
+    deleteuserById,
+    login,
+    register
     
 }=require('../controllers/user');
 
@@ -17,6 +20,8 @@ router.post("/",usercontroller.addNewuser);
 // נקודת קצה לעדכון מוצר קיים 
 router.put('/',usercontroller.updateuserById);
    router.delete('/',usercontroller.deleteuserById);
+   router.post('/login',login);//נקודת קצה להתחברות 
+   router.post('/register',register);//נקודת קצה להרשמה 
 
 
     module.exports=router;
