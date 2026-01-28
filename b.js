@@ -6,8 +6,9 @@ bcrypt.hash(pass.saltRounds).then((hashPass)=>{
     console.log(hashPass);
 });
 
+
+
 // const hashPass=
 // bcrypt.compare(pass,hashPass).then((status)=>{
 //     console.log(status);
 // });
-/// עדיין לא השתמשתיי

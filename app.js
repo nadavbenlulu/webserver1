@@ -1,5 +1,4 @@
 require('dotenv').config();// הפעלת פונקציה שמשלבת את משתנה הסביבה מתוך הקובץ dotinit
-
 // פה כל הקוד של השרת מגדיר אותו  
 const express=require('express');// חיבור לספריית אקספרס
 const { pid } = require('process');
@@ -18,15 +17,9 @@ app.set('views','./api/v1/views');//הגדרת התיקייה בה נמצאות 
 app.engine('handlebars',hbs.engine({
 layoutsDir:'./api/v1/views/layouts',
 partialsDir:'./api/v1/views/partials'
-
 }));
-
-
 app.set('view engine','handlebars');//הגדרת התצוגה של הנדלברס כתצוגה אקטיבית באפליקציה 
 app.use(cors());
-
-
-
 //רישום ראוטרים באפךיקצייה
 app.use(morgan('dev'));//שימוש במורגן לניטור בקשות http בפורמט פיתוח 
 app.use(express.json());//הוספת שכבה לטיפול בבקשות בקידוד של גייסון
@@ -36,7 +29,7 @@ app.use('/order',orderRouter);
 app.use('/user',userRouter);
 app.use('/category',categoryRouter);
 app.use(express.static('public'));//הגדרת התיקייה כתיקייה סטטית כלומר ניתן לבצע חיפוש של נתיבי קבצים ישירות בתיקייה זו 
-
+//חיבור למונגוס
 const mongoUser=process.env.MONGO_USER;//קישור ל env לשם משתמש 
 const mongoPass=process.env.MONGO_PASS;//קישור לסיסמה
 const mongoServer=process.env.MONGO_SERVER;//קישור לשרת 
@@ -45,21 +38,5 @@ const mongoConstr=`mongodb+srv://${mongoUser}:${mongoPass}@${mongoServer}/test`;
 console.log(mongoConstr)
 mongoose.connect(mongoConstr).then((stat)=>{
 console.log("connected to MongoDB");
-})
-
-//חיבור לבסיס נתונים מסוג  MYSQL 
-
-//ניצור סכימה שזה מבנה עבור מוצר מבנה 
-
-//כעת ניצור מודל עבור מוצר שזה החיבור של הסכימה יחד עם הטבלה בבסיס הנתונים 
-//הפונקציה מקבלת שתי פרמטרים הראשון שם הטבלה בבסיס הנתונים והשני את הסכימה (תבנית ) איתה נעבוד מול הטבל בבסיס הנתונים)
-// Product.insertOne({pid:7,price:10,pname:"water"});
-
-
-//מחיקה לא חובה
-// Product.deleteOne({pid:1}).then((count)=>{
-//     console.log('product deleted');
-// })
-
-
+});
 module.exports=app;
